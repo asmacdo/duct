@@ -13,6 +13,10 @@ def set_test_config() -> Generator:
     orig_environ = os.environ.copy()
     os.environ["DUCT_SAMPLE_INTERVAL"] = "0.01"
     os.environ["DUCT_REPORT_INTERVAL"] = "0.1"
+    # Since Python 3.14 argparse colors help and error output when the
+    # environment asks for it (e.g. FORCE_COLOR), which breaks assertions on
+    # that text. PYTHON_COLORS=0 takes precedence over FORCE_COLOR/NO_COLOR.
+    os.environ["PYTHON_COLORS"] = "0"
     yield
     # May be not even needed, but should not hurt to cleanup.
     # it is not just a dict, so let's explicitly reset it
